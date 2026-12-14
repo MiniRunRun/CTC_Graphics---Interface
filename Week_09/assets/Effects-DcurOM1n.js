@@ -1,4 +1,4 @@
-import{Go as e,Ha as t,Vo as n,X as r,aa as i,ca as a,eo as o,es as s,hs as c,lo as l,nn as u,s as d,uo as f,vo as p,vs as m}from"./patterns-C-0QGxXH.js";import{M as h,N as g}from"./OrbitControls-CPFn6jqc.js";import{F as _,T as v,a as y,i as b,k as x,o as S,w as C}from"./hydraMaterial-oJC6RjbF.js";var w=m(c(),1),T={name:`CopyShader`,uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
+import{Go as e,Ha as t,Vo as n,X as r,aa as i,ca as a,eo as o,es as s,hs as c,lo as l,nn as u,s as d,uo as f,vo as p,vs as m}from"./patterns-C-0QGxXH.js";import{M as h,N as g}from"./OrbitControls-B1_UKRDQ.js";import{F as _,T as v,a as y,i as b,k as x,o as S,w as C}from"./hydraMaterial-oJC6RjbF.js";var w=m(c(),1),T={name:`CopyShader`,uniforms:{tDiffuse:{value:null},opacity:{value:1}},vertexShader:`
 
 		varying vec2 vUv;
 
