@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 09 · Final Image</title>
+<style>
+  /* Quiet page so the artwork carries the colour. */
+  :root {
+    --paper: #ffffff;
+    --ink: #2b2a27;
+    --muted: #8a857b;
+    --gap: 18px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.5 ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 1280px; margin: 0 auto; padding: 56px 28px; }
+
+  /* One section = one category = one row of three. No titles or rules:
+     only the artwork. Space between rows = space between pieces. */
+  section + section { margin-top: var(--gap); }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+    align-items: center;   /* mixed shapes in one row line up on their middles */
+  }
+  .row button {
+    all: unset; cursor: zoom-in; display: block;
+    border-radius: 4px; overflow: hidden;
+    transition: transform .5s ease, box-shadow .5s ease;
+  }
+  .row button:hover, .row button:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0,0,0,.12);
+  }
+  .row button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .row img { display: block; width: 100%; height: auto; }
+  .pixel { image-rendering: pixelated; }
+  /* Square tiles: the whole picture fits inside, and the leftover space is
+     filled with the picture's own edge colour (set in JS), so nothing is cut. */
+  .row img.square { aspect-ratio: 1; object-fit: contain; }
+
+  /* Phones: three in a row would be too small to see. */
+  @media (max-width: 640px) {
+    main { padding: 24px 16px; }
+    .row { grid-template-columns: 1fr; }
+  }
+
+  /* Click an artwork to see it big. */
+  dialog {
+    border: 0; padding: 0; background: transparent;
+    max-width: 94vw; max-height: 94vh;
+  }
+  dialog::backdrop { background: rgba(20,19,17,.88); }
+  dialog img { display: block; max-width: 94vw; max-height: 94vh; object-fit: contain; cursor: zoom-out; }
+</style>
+</head>
+<body>
+<main id="gallery"></main>
+
+<dialog id="viewer"><img alt=""></dialog>
+
+<script>
+// To add work: put the file in art/ and add its name to a group below.
+// A new kind of work = a new group, which becomes its own row.
+const GROUPS = [
+  { title: "Paper Collage",   files: ["collage-1.webp", "collage-2.webp", "collage-3.webp"] },
+  { title: "Chrome Strokes",  files: ["chrome-1.webp", "chrome-2.webp", "chrome-3.webp"] },
+  { title: "Sand",            files: ["sand-1.webp", "sand-2.webp", "sand-3.webp"], pixel: true },
+  { title: "Clouds",          files: ["clouds-1.webp", "clouds-2.webp", "clouds-3.webp"] },
+  { title: "Plates",          files: ["plates-1.webp", "plates-2.webp", "plates-3.webp"] },
+  { title: "Particle Fields", files: ["particles-1.webp", "particles-2.webp", "particles-3.webp"] },
+  { title: "3D Forms",        files: ["forms-1.webp", "forms-2.webp", "forms-3.webp"], square: true },
+  { title: "Paint Smears",    files: ["smear-1.png", "smear-2.webp", "smear-3.png"] },
+  { title: "Object Chains",   files: ["chains-1.webp", "chains-2.webp", "chains-3.webp"] },
+  { title: "CD Covers",       files: ["cd-1.jpg", "cd-2.jpg", "cd-3.jpg"] },
+];
+
+// Colour of the picture's top-left pixel, used to fill around it in a square tile.
+function edgeColor(img) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 1;
+  const ctx = c.getContext("2d");
+  ctx.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  return `rgb(${r},${g},${b})`;
+}
+
+const main = document.getElementById("gallery");
+const viewer = document.getElementById("viewer");
+const big = viewer.querySelector("img");
+
+for (const g of GROUPS) {
+  const section = document.createElement("section");
+  // Titles are kept in GROUPS for alt text and editing, but not shown on the page.
+  const row = document.createElement("div");
+  row.className = "row";
+  g.files.forEach((file, i) => {
+    const btn = document.createElement("button");
+    const img = document.createElement("img");
+    img.src = "art/" + file;
+    img.alt = `${g.title} ${i + 1}`;
+    img.loading = "lazy";      // later rows load only when scrolled to
+    img.decoding = "async";
+    if (g.pixel) img.className = "pixel";
+    if (g.square) {
+      img.classList.add("square");
+      img.addEventListener("load", () => { img.style.background = edgeColor(img); }, { once: true });
+    }
+    btn.append(img);
+    btn.addEventListener("click", () => {
+      big.src = img.src;
+      big.alt = img.alt;
+      big.className = img.className;
+      viewer.showModal();
+    });
+    row.append(btn);
+  });
+
+  section.append(row);
+  main.append(section);
+}
+
+// Click anywhere (image or backdrop) to close; Esc works by default.
+viewer.addEventListener("click", () => viewer.close());
+</script>
+</body>
+</html>
