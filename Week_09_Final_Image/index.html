@@ -57,6 +57,7 @@
     padding: clamp(8px, 1.3vw, 18px);
   }
   .row button.phytopia { min-width: 0; }
+  .row button.phytopia img { aspect-ratio: 1; object-fit: contain; }
 
   /* Phones: three in a row would be too small to see. */
   @media (max-width: 640px) {
@@ -92,9 +93,8 @@
 // To add work: put the file in art/ and add its name to a group below.
 // A new kind of work = a new group, which becomes its own row.
 const GROUPS = [
-  { title: "Phytopia", offset: 0, files: ["phytopia-2026-12-16-005220-01.png","phytopia-2026-12-16-005034-02.png","phytopia-2026-12-16-012308-01.png"] },
-  { title: "Phytopia", offset: 3, files: ["phytopia-2026-12-16-012220-02.png","phytopia-2026-12-16-003557-01.png","phytopia-2026-12-15-210833-02.png"] },
-  { title: "Phytopia", offset: 6, files: ["phytopia-2026-12-15-204721-03.png","phytopia-2026-12-15-200631-04.png"] },
+  { title: "Phytopia", offset: 0, files: ["phytopia-2026-12-16-005220-01.png","phytopia-2026-12-16-012308-01.png","phytopia-2026-12-16-012220-02.png"] },
+  { title: "Phytopia", offset: 3, files: ["phytopia-2026-12-15-210833-02.png","phytopia-2026-12-15-204721-03.png","phytopia-2026-12-15-200631-04.png"] },
   { title: "Paper Collage",   files: ["collage-1.webp", "collage-2.webp", "collage-3.webp"] },
   { title: "Chrome Strokes",  files: ["chrome-1.webp", "chrome-2.webp", "chrome-3.webp"] },
   { title: "Sand",            files: ["sand-1.webp", "sand-2.webp", "sand-3.webp"], pixel: true },
