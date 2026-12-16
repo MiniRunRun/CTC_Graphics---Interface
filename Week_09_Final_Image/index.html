@@ -46,6 +46,18 @@
      filled with the picture's own edge colour (set in JS), so nothing is cut. */
   .row img.square { aspect-ratio: 1; object-fit: contain; }
 
+  #gallery { --phytopia-background: #e5e7eb; }
+  .background-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .background-picker input, .background-picker button { cursor: pointer; }
+  .background-picker input { width: 42px; height: 32px; padding: 2px; }
+  .background-picker button { width: 26px; height: 26px; border: 1px solid #888; border-radius: 50%; }
+  .background-picker output { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .row button.phytopia, dialog img.phytopia {
+    background-color: var(--phytopia-background, #e5e7eb);
+    padding: clamp(8px, 1.3vw, 18px);
+  }
+  .row button.phytopia { min-width: 0; }
+
   /* Phones: three in a row would be too small to see. */
   @media (max-width: 640px) {
     main { padding: 24px 16px; }
@@ -62,7 +74,17 @@
 </style>
 </head>
 <body>
-<main id="gallery"></main>
+<main id="gallery">
+  <div class="background-picker">
+    <label for="phytopia-background">Phytopia background</label>
+    <input id="phytopia-background" type="color" value="#e5e7eb">
+    <output for="phytopia-background" id="phytopia-color-label">#E5E7EB</output>
+    <button type="button" data-color="#e5e7eb" style="background:#e5e7eb" aria-label="Light gray background"></button>
+    <button type="button" data-color="#ffffff" style="background:#ffffff" aria-label="White background"></button>
+    <button type="button" data-color="#242426" style="background:#242426" aria-label="Charcoal background"></button>
+    <button type="button" data-color="#c2cbd4" style="background:#c2cbd4" aria-label="Blue gray background"></button>
+  </div>
+</main>
 
 <dialog id="viewer"><img alt=""></dialog>
 
@@ -98,6 +120,22 @@ function edgeColor(img) {
 const main = document.getElementById("gallery");
 const viewer = document.getElementById("viewer");
 const big = viewer.querySelector("img");
+const backgroundPicker = document.getElementById("phytopia-background");
+const backgroundLabel = document.getElementById("phytopia-color-label");
+function updateBackground() {
+  const color = backgroundPicker.value;
+  main.style.setProperty("--phytopia-background", color);
+  viewer.style.setProperty("--phytopia-background", color);
+  backgroundLabel.value = color.toUpperCase();
+}
+backgroundPicker.addEventListener("input", updateBackground);
+for (const swatch of main.querySelectorAll(".background-picker button")) {
+  swatch.addEventListener("click", () => {
+    backgroundPicker.value = swatch.dataset.color;
+    updateBackground();
+  });
+}
+updateBackground();
 
 for (const g of GROUPS) {
   const section = document.createElement("section");
@@ -116,11 +154,13 @@ for (const g of GROUPS) {
       img.classList.add("square");
       img.addEventListener("load", () => { img.style.background = edgeColor(img); }, { once: true });
     }
+    if (g.title === "Phytopia") btn.classList.add("phytopia");
     btn.append(img);
     btn.addEventListener("click", () => {
       big.src = img.src;
       big.alt = img.alt;
       big.className = img.className;
+      big.classList.toggle("phytopia", btn.classList.contains("phytopia"));
       viewer.showModal();
     });
     row.append(btn);
